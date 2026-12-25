@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise for Muhtarma 🌹</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3d1428 0%, #1a0815 60%, #0d040a 100%);
+      color: #fff4f8;
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Rose Petals & Flowers */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .petal {
+      position: absolute;
+      top: -30px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      font-size: 20px;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(50px); opacity: 0; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: min(580px, 100%);
+      background: rgba(28, 12, 22, 0.88);
+      border: 1px solid rgba(255, 190, 215, 0.22);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffb5cc;
+      background: rgba(255, 93, 143, 0.15);
+      border: 1px solid rgba(255, 180, 205, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 600;
+      color: #ffe6ee;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      color: #e5c0ce;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    /* Interactive Gift Box */
+    .gift-section {
+      margin: 20px auto 30px auto;
+      width: 200px;
+      position: relative;
+      cursor: pointer;
+    }
+    .gift-box {
+      width: 130px;
+      height: 120px;
+      background: linear-gradient(135deg, #e6234e, #b81035);
+      margin: 0 auto;
+      position: relative;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+    }
+    .gift-box:hover {
+      transform: scale(1.05);
+    }
+    .gift-lid {
+      width: 142px;
+      height: 32px;
+      background: linear-gradient(135deg, #f02c59, #c4143d);
+      position: absolute;
+      top: -24px;
+      left: -6px;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ribbon-vertical {
+      width: 24px;
+      height: 100%;
+      background: #ffd15c;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.15);
+    }
+    .ribbon-horizontal {
+      width: 100%;
+      height: 22px;
+      background: #ffd15c;
+      position: absolute;
+      top: 45px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.15);
+    }
+    .bow {
+      width: 44px;
+      height: 24px;
+      background: #ffd15c;
+      position: absolute;
+      top: -42px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 12px;
+      transition: transform 0.6s ease;
+    }
+    .bow::before, .bow::after {
+      content: '';
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border: 6px solid #ffd15c;
+      border-radius: 50%;
+      top: -10px;
+    }
+    .bow::before { left: -16px; }
+    .bow::after { right: -16px; }
+
+    /* Open State */
+    .gift-section.opened .gift-lid {
+      transform: translateY(-50px) rotate(-15deg) scale(0.9);
+      opacity: 0;
+    }
+    .gift-section.opened .bow {
+      transform: translateY(-60px) rotate(20deg) scale(0);
+      opacity: 0;
+    }
+    .gift-section.opened .gift-box {
+      transform: scale(0.9);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* Flowers & Gift Surprise Reveal */
+    .bouquet-reveal {
+      display: none;
+      text-align: center;
+      animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      margin-bottom: 24px;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .flower-illustration {
+      font-size: 72px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(255, 77, 121, 0.4));
+      margin-bottom: 8px;
+    }
+    .gift-hint {
+      font-size: 13px;
+      color: #ffccd9;
+      margin-bottom: 12px;
+      font-family: system-ui, sans-serif;
+    }
+
+    /* Letter Card */
+    .letter {
+      background: #fdf7f2;
+      color: #26161d;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: left;
+      line-height: 1.8;
+      font-size: 16px;
+      box-shadow: inset 0 0 0 1px rgba(180, 110, 130, 0.2);
+      margin-bottom: 22px;
+      display: none;
+      animation: fadeIn 0.8s ease forwards;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .letter p + p { margin-top: 10px; }
+    .sign {
+      margin-top: 16px;
+      font-style: italic;
+      color: #8c2a51;
+      font-weight: 600;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #ff5083, #ff7e9e);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(255, 80, 131, 0.35);
+    }
+
+    /* Interactive Question Box */
+    .question-box {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 190, 215, 0.2);
+      animation: fadeIn 0.6s ease;
+    }
+    .question-box.open { display: block; }
+    .question-box h2 {
+      font-size: 20px;
+      color: #ffe6ee;
+      margin-bottom: 12px;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 84px;
+    }
+    #yesBtn { background: #34d399; color: #052e16; }
+    #noBtn { background: #fb7185; color: #fff; }
+    #answer {
+      margin-top: 10px;
+      font-family: system-ui, sans-serif;
+      color: #ffd4e3;
+      font-weight: 600;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="petals-container" id="petals"></div>
+
+  <main class="wrapper">
+    <div class="badge">A Gift For Muhtarma 🌹</div>
+    <h1>Muhtarma Ji 🌷</h1>
+    <div class="tagline" id="tagline">Aapke liye ek chhota sa tohfa...</div>
+
+    <!-- Clickable Gift Box -->
+    <div class="gift-section" id="giftBoxSection">
+      <div class="gift-box">
+        <div class="bow"></div>
+        <div class="gift-lid">
+          <div class="ribbon-vertical" style="height: 32px;"></div>
+        </div>
+        <div class="ribbon-vertical"></div>
+        <div class="ribbon-horizontal"></div>
+      </div>
+      <div class="gift-hint" id="giftHint" style="margin-top: 12px; font-weight: 600; color: #ffb5cc;">
+        🎁 Tap on the gift to open!
+      </div>
+    </div>
+
+    <!-- Flower & Bouquet Reveal -->
+    <div class="bouquet-reveal" id="bouquetReveal">
+      <div class="flower-illustration">💐🌹🌷✨</div>
+      <div style="font-size: 18px; font-weight: 600; color: #ffe6ee; margin-bottom: 4px;">
+        Ye Khubsurat Phool Aapke Liye!
+      </div>
+      <div style="font-size: 13px; color: #ffccd9; font-style: italic; margin-bottom: 16px;">
+        Kyunki phoolon se zyada pyari aap hain...
+      </div>
+    </div>
+
+    <!-- Letter -->
+    <section class="letter" id="letter">
+      <p>Meri Muhtarma,</p>
+      <p>Phoolon ki khushboo aur tohfay sirf ek bahana hain aapko yeh batane ka ke aap mere liye kitni khaas hain. Jis sabr, lagan aur khoobsurti se aap doctor banne ka safar tay kar rahi hain, woh har din dil ko sukoon deta hai.</p>
+      <p>Allah aapki har thakawat ko khushiyon mein badal de aur aapko hamesha aise hi mehfooz aur muskurata rakhe. Meri har dua hamesha aapke saath hai.</p>
+      <div class="sign">— Hamesha aapka khayal rakhne wala</div>
+    </section>
+
+    <button class="btn-rose" id="askBtn" style="display: none; margin: 10px auto;">Ek Chhota Sa Sawal</button>
+
+    <!-- Question Box -->
+    <div class="question-box" id="qBox">
+      <h2 id="qText">Kya aap hamesha aise hi muskurati rahengi? 💗</h2>
+      <div class="actions">
+        <button id="yesBtn">Jee Haan</button>
+        <button id="noBtn">Nahi</button>
+      </div>
+      <div id="answer"></div>
+    </div>
+  </main>
+
+  <script>
+    // Falling rose petals & flower particles
+    const petalsContainer = document.getElementById('petals');
+    const items = ['🌸', '🌹', '🌷', '🍃', '❤️', '✨'];
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.textContent = items[Math.floor(Math.random() * items.length)];
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.fontSize = (16 + Math.random() * 14) + 'px';
+      petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+      petal.style.animationDelay = (-Math.random() * 8) + 's';
+      petalsContainer.appendChild(petal);
+    }
+
+    // Gift Opening Interaction
+    const giftBoxSection = document.getElementById('giftBoxSection');
+    const bouquetReveal = document.getElementById('bouquetReveal');
+    const letter = document.getElementById('letter');
+    const askBtn = document.getElementById('askBtn');
+    const giftHint = document.getElementById('giftHint');
+
+    giftBoxSection.addEventListener('click', () => {
+      if (!giftBoxSection.classList.contains('opened')) {
+        giftBoxSection.classList.add('opened');
+        giftHint.style.display = 'none';
+        
+        // Burst extra floating hearts/petals
+        for (let i = 0; i < 15; i++) {
+          setTimeout(() => {
+            const burst = document.createElement('div');
+            burst.className = 'petal';
+            burst.textContent = ['🌹', '💝', '✨', '🌸'][Math.floor(Math.random() * 4)];
+            burst.style.left = (35 + Math.random() * 30) + '%';
+            burst.style.top = '40%';
+            burst.style.animationDuration = '2s';
+            petalsContainer.appendChild(burst);
+          }, i * 60);
+        }
+
+        // Smooth reveal of Bouquet & Letter after box opens
+        setTimeout(() => {
+          giftBoxSection.style.display = 'none';
+          bouquetReveal.style.display = 'block';
+          letter.style.display = 'block';
+          askBtn.style.display = 'inline-block';
+        }, 700);
+      }
+    });
+
+    // Question Box Toggle
+    const qBox = document.getElementById('qBox');
+    askBtn.addEventListener('click', () => {
+      qBox.classList.toggle('open');
+      askBtn.style.display = 'none';
+    });
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const qText = document.getElementById('qText');
+    const answer = document.getElementById('answer');
+    let count = 0;
+    const lines = [
+      'Nahi kyun? Thoda sa soch lein 🥺',
+      'Aapki muskurahat hi toh sabse pyari hai ✨',
+      'Aakhri mauka, Jee Haan hi banta hai! 🌸'
+    ];
+
+    noBtn.addEventListener('click', () => {
+      qText.textContent = lines[Math.min(count, lines.length - 1)];
+      count++;
+      yesBtn.style.transform = `scale(${1 + count * 0.25})`;
+      noBtn.style.transform = `scale(${Math.max(0.4, 1 - count * 0.2)})`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      answer.textContent = 'MashaAllah, hamesha khush rahiye! ❤️';
+    });
+  </script>
+</body>
+</html>
